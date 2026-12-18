@@ -1,0 +1,44 @@
+name: DORA Omega verification
+on:
+  pull_request:
+    paths:
+      - 'DORA-Omega/**'
+      - '.github/workflows/dora-omega.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          python3 - <<'PY'
+          import pathlib, hashlib, subprocess, json, itertools
+          for n,size,h in [(1,1438,"dbe1cde3c2f4010969e42bf241132210e910334334768a374c85448d1b89c550"),(2,1744,"91f9b268d3cfe7c6ec4da8fdf0403d2b938d4b776d8aab48200c2743085524fb")]:
+              p=pathlib.Path(f"DORA-Omega/DORA-Omega-ST0{n}.sh")
+              b=p.read_bytes()
+              assert len(b)==size and b.isascii() and b.count(b"\n")==1
+              assert hashlib.sha256(b).hexdigest()==h
+              def run(*a): return subprocess.check_output(["sh",str(p),*a],timeout=5)
+              assert run("quine")==b
+              assert int(run("self"),16)==int.from_bytes(b"\1"+b,"big")
+              assert run("omega").strip()==f"True {size}".encode()
+          for n in range(3):
+              clauses=[list(c) for k in range(3) for c in itertools.combinations([i for i in range(-n,n+1) if i],k)]
+              for c in [[],*[[x] for x in clauses],*[[x,y] for x in clauses for y in clauses]]:
+                  got=json.loads(run("solve",json.dumps(["sat",[n,c]])))["result"]
+                  want=[]
+                  for mask in range(2**n):
+                      v=[(mask>>(n-1-i))&1 for i in range(n)]
+                      if all(any(bool(v[abs(i)-1])==(i>0) for i in z) for z in c):want.append(v)
+                  assert got==want
+          for x in [0,1,10000]:
+              for n in range(5):
+                  for ops in itertools.product(["inc","double"],repeat=n):
+                      y=x
+                      for op in ops:y=y+1 if op=="inc" else y*2
+                      assert json.loads(run("solve",json.dumps(["compose",[x,ops]])))["result"]==y
+          PY
