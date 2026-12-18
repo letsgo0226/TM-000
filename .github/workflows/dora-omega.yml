@@ -17,7 +17,7 @@ jobs:
       - run: |
           python3 - <<'PY'
           import pathlib, hashlib, subprocess, json, itertools
-          for n,size,h in [(1,1438,"dbe1cde3c2f4010969e42bf241132210e910334334768a374c85448d1b89c550"),(2,1744,"91f9b268d3cfe7c6ec4da8fdf0403d2b938d4b776d8aab48200c2743085524fb")]:
+          for n,size,h in [(1,1438,"dbe1cde3c2f4010969e42bf241132210e910334334768a374c85448d1b89c550"),(2,1744,"91f9b268d3cfe7c6ec4da8fdf0403d2b938d4b776d8aab48200c2743085524fb"),(3,2004,"893ee1d2f45122d099534d966efd8123c4cb258ed8a1d0d401c3ad696d03773f")]:
               p=pathlib.Path(f"DORA-Omega/DORA-Omega-ST0{n}.sh")
               b=p.read_bytes()
               assert len(b)==size and b.isascii() and b.count(b"\n")==1
@@ -41,4 +41,17 @@ jobs:
                       y=x
                       for op in ops:y=y+1 if op=="inc" else y*2
                       assert json.loads(run("solve",json.dumps(["compose",[x,ops]])))["result"]==y
+          for x in range(8):
+              d={x:0};front={x}
+              for n in range(1,9):
+                  front={z for v in front for z in (v+1,v*2)}-d.keys()
+                  d.update({v:n for v in front})
+              for y in range(32):
+                  r=json.loads(run("solve",json.dumps(["find",[x,y]])))["result"]
+                  assert (r is None)==(y not in d)
+                  if r is not None:
+                      assert len(r)==d[y]
+                      z=x
+                      for i in r:z=z+1 if i==1 else z*2
+                      assert z==y
           PY
