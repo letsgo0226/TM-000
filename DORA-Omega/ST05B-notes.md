@@ -1,0 +1,1 @@
+ST04: 2023 bytes. ST05 first candidate: 2027 bytes, rejected for size regression; original candidate was not archived. ST05-B: 1965 bytes. Shared integer predicate and affine evaluator; independent executable regression pending. No deployment authorized.
