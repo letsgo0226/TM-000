@@ -1,0 +1,77 @@
+{
+  "version": "ST00",
+  "projects": [
+    {
+      "id": "AI-Omega",
+      "scope": "AI research",
+      "status": "research",
+      "deploymentAuthorized": false
+    },
+    {
+      "id": "USFC-Omega",
+      "scope": "Solution functions; draft PR 22",
+      "status": "research",
+      "deploymentAuthorized": false
+    },
+    {
+      "id": "GPAD-Omega",
+      "scope": "Peace research; draft PR 23",
+      "status": "research",
+      "deploymentAuthorized": false
+    },
+    {
+      "id": "JEP-Omega",
+      "scope": "Longevity research",
+      "status": "research",
+      "deploymentAuthorized": false
+    },
+    {
+      "id": "UPA",
+      "scope": "Physiological autonomy research",
+      "status": "research",
+      "deploymentAuthorized": false
+    },
+    {
+      "id": "PST-Omega",
+      "scope": "Philosophy and knowledge",
+      "status": "research",
+      "deploymentAuthorized": false
+    },
+    {
+      "id": "UFO",
+      "scope": "Public finance optimization",
+      "status": "research",
+      "deploymentAuthorized": false
+    },
+    {
+      "id": "Cultivated Meat",
+      "scope": "Humane food research",
+      "status": "research",
+      "deploymentAuthorized": false
+    },
+    {
+      "id": "Schumann Machine",
+      "scope": "Computational foundations",
+      "status": "research",
+      "deploymentAuthorized": false
+    },
+    {
+      "id": "UHFPC",
+      "scope": "Hierarchical fixed points",
+      "status": "research",
+      "deploymentAuthorized": false
+    },
+    {
+      "id": "DARC-Net",
+      "scope": "Authorized research continuity",
+      "status": "research",
+      "deploymentAuthorized": false
+    },
+    {
+      "id": "Dolphin Conjecture",
+      "scope": "Philosophical grounding",
+      "status": "research",
+      "deploymentAuthorized": false
+    }
+  ]
+}
