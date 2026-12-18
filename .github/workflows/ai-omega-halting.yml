@@ -1,0 +1,33 @@
+name: AI Omega Halting
+on:
+  pull_request:
+    paths:
+      - AI-Omega-STOmega-H.sh
+      - .github/workflows/ai-omega-halting.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          python3 - <<'PY'
+          import pathlib, subprocess, hashlib
+          p = pathlib.Path("AI-Omega-STOmega-H.sh")
+          b = p.read_bytes()
+          assert len(b) == 1267 and b.isascii() and b.count(b"\n") == 1
+          assert hashlib.sha256(b).hexdigest() == "286989ad3a13d26a2df210e468a0006e0761d2748613ed3a1a65d7c4b929895e"
+          def run(*a):
+              return subprocess.check_output(["sh",str(p),*a],timeout=5)
+          assert run("quine") == b
+          assert int(run("self"),16) == int.from_bytes(b"\x01"+b,"big")
+          assert run("omega").strip() == b"True 1267"
+          assert run("halt","[[],[],0]").strip() == b"HALTS 0"
+          assert run("halt","[[[1,0,1],[1,0,1],[0,0,-1],[0,0,-1]],[],4]").strip() == b"LOOP 2"
+          assert run("halt","[[[0,0,1]],[],4]").strip() == b"UNKNOWN 4"
+          assert run("regularize","1/5").strip() == b"4/5 1/2"
+          PY
